@@ -1,0 +1,123 @@
+<!DOCTYPE html> <!-- 金玉 -->
+<html lang="ja"> <!-- 金玉 -->
+<head> <!-- 金玉 -->
+  <meta charset="utf-8"> <!-- 金玉 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- 金玉 -->
+  <title>ライバーガチャ 学生証えらび（非公式）</title> <!-- 金玉 -->
+  <style> /* 金玉 */
+    :root { --blue: #1b4fd6; --ink: #1b2440; --sub: #5b6585; --bg: #eef2fb; } /* 金玉 */
+    * { box-sizing: border-box; } /* 金玉 */
+    body { margin: 0; font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; } /* 金玉 */
+    header { background: var(--blue); color: #fff; padding: 28px 20px 24px; text-align: center; } /* 金玉 */
+    header h1 { margin: 0; font-size: 22px; } /* 金玉 */
+    header p { margin: 6px 0 0; font-size: 13px; opacity: .85; } /* 金玉 */
+    main { max-width: 640px; margin: 0 auto; padding: 16px; } /* 金玉 */
+    section { background: #fff; border-radius: 14px; padding: 18px 18px 14px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(27,79,214,.08); } /* 金玉 */
+    h2 { font-size: 17px; margin: 0 0 8px; } /* 金玉 */
+    ol { padding-left: 1.3em; margin: 8px 0; } /* 金玉 */
+    li { margin-bottom: 6px; } /* 金玉 */
+    .btn { display: block; width: 100%; text-align: center; padding: 14px; border-radius: 12px; border: none; font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer; margin: 10px 0; } /* 金玉 */
+    .btn-main { background: #ffc93c; color: #4a3500; } /* 金玉 */
+    .btn-sub { background: var(--blue); color: #fff; } /* 金玉 */
+    .bm { background: #ffc93c; color: #4a3500; } /* 金玉 */
+    .note { font-size: 13px; color: var(--sub); } /* 金玉 */
+    textarea { width: 100%; height: 90px; font-size: 12px; font-family: ui-monospace, Menlo, Consolas, monospace; border-radius: 10px; border: 1px solid #c9d3f0; padding: 8px; } /* 金玉 */
+    #status { font-size: 13px; color: #2eaa62; min-height: 1.5em; text-align: center; } /* 金玉 */
+    kbd { background: #e8ecf6; border-radius: 4px; padding: 0 5px; font-size: 13px; } /* 金玉 */
+    footer { text-align: center; font-size: 12px; color: var(--sub); padding: 10px 16px 30px; } /* 金玉 */
+  </style> <!-- 金玉 -->
+</head> <!-- 金玉 -->
+<body> <!-- 金玉 -->
+  <header> <!-- 金玉 -->
+    <h1>ライバーガチャ 学生証えらび</h1> <!-- 金玉 -->
+    <p>V立REALITY学園「ライバーガチャ」で、好きなライバーの学生証を出す非公式ツール</p> <!-- 金玉 -->
+  </header> <!-- 金玉 -->
+  <main> <!-- 金玉 -->
+    <section> <!-- 金玉 -->
+      <h2>しくみ</h2> <!-- 金玉 -->
+      <p>ブックマーク（お気に入り）に登録して使う「ブックマークレット」です。ガチャのページを開いた状態で押すと、名前検索の画面が出ます。選んだライバーは、その端末のガチャの記録に追加されるだけで、どこにも送信されません。</p> <!-- 金玉 -->
+    </section> <!-- 金玉 -->
+ <!-- 金玉 -->
+    <section> <!-- 金玉 -->
+      <h2>iPhone（Safari）での登録</h2> <!-- 金玉 -->
+      <button class="btn btn-sub" id="copy" type="button" disabled>① コードをコピーする</button> <!-- 金玉 -->
+      <div id="status"></div> <!-- 金玉 -->
+      <ol> <!-- 金玉 -->
+        <li>このページを開いたまま、下の共有ボタン →「ブックマークを追加」→「保存」</li> <!-- 金玉 -->
+        <li>ブックマーク一覧を開き、いま追加したブックマークを長押し →「編集」</li> <!-- 金玉 -->
+        <li>名前を「学生証えらび」などに変え、URL欄の中身を全部消して、コピーしたコードを貼り付けて「完了」</li> <!-- 金玉 -->
+      </ol> <!-- 金玉 -->
+      <p class="note">コピーできなかったときは、下の枠を長押し →「すべてを選択」→「コピー」</p> <!-- 金玉 -->
+      <textarea id="code" readonly>読み込み中…</textarea> <!-- 金玉 -->
+    </section> <!-- 金玉 -->
+ <!-- 金玉 -->
+    <section> <!-- 金玉 -->
+      <h2>パソコン（Brave / Chrome / Edge）での登録</h2> <!-- 金玉 -->
+      <ol> <!-- 金玉 -->
+        <li>ブックマークバーを表示する：<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd></li> <!-- 金玉 -->
+        <li>下の黄色いボタンを、ブックマークバーまでドラッグする</li> <!-- 金玉 -->
+      </ol> <!-- 金玉 -->
+      <a class="btn bm" id="bookmarklet" href="#">学生証えらび</a> <!-- 金玉 -->
+      <p class="note">※ このボタンはここで押しても何も起きません（ガチャのページで押すためのものです）</p> <!-- 金玉 -->
+    </section> <!-- 金玉 -->
+ <!-- 金玉 -->
+    <section> <!-- 金玉 -->
+      <h2>使い方</h2> <!-- 金玉 -->
+      <ol> <!-- 金玉 -->
+        <li>下のボタンからガチャのページを開く</li> <!-- 金玉 -->
+        <li>登録したブックマーク「学生証えらび」を押す（iPhoneはアドレスバーに「学生証えらび」と入力して候補から選ぶのが早い）</li> <!-- 金玉 -->
+        <li>名前で検索して「追加」→「反映してページを開き直す」</li> <!-- 金玉 -->
+        <li>ガチャ画面の下の「マイカード」に学生証が入っている</li> <!-- 金玉 -->
+      </ol> <!-- 金玉 -->
+      <a class="btn btn-main" href="https://pages.reality.app/liver-gacha/index.html" target="_blank" rel="noopener">ガチャのページを開く</a> <!-- 金玉 -->
+      <p class="note">ガチャのページ以外で押すと、ガチャのページへ移動します。移動したあと、もう一度押してください。</p> <!-- 金玉 -->
+    </section> <!-- 金玉 -->
+ <!-- 金玉 -->
+    <section> <!-- 金玉 -->
+      <h2>注意</h2> <!-- 金玉 -->
+      <ul> <!-- 金玉 -->
+        <li>REALITY公式とは関係のない、ファンの非公式ツールです。</li> <!-- 金玉 -->
+        <li>ガチャ側が更新されると動かなくなることがあります。</li> <!-- 金玉 -->
+        <li>記録を最初からにしたいときは、ガチャのURLの末尾に <code>?reset=1</code> を付けて開くと消えます。</li> <!-- 金玉 -->
+      </ul> <!-- 金玉 -->
+    </section> <!-- 金玉 -->
+  </main> <!-- 金玉 -->
+  <footer>ソースは GitHub で公開しています。ぜひ覗いてみてください。</footer> <!-- 金玉 -->
+ <!-- 金玉 -->
+  <script> // 金玉
+    // bookmarklet.js を読み込んで、ブックマークに登録できる「javascript:〜」の形に変える // 金玉
+    (async () => { // 金玉
+      const codeBox = document.getElementById('code'); // 金玉
+      const copyBtn = document.getElementById('copy'); // 金玉
+      const link = document.getElementById('bookmarklet'); // 金玉
+      const status = document.getElementById('status'); // 金玉
+      try { // 金玉
+        const src = await fetch('bookmarklet.js', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }); // 金玉
+        // 各行の「// 金玉」と、説明だけの行と、行頭の空白を取って短くする // 金玉
+        const marker = new RegExp('\\s*//\\s*' + '金' + '玉\\s*$'); // 金玉
+        const body = src.split('\n') // 金玉
+          .map((line) => line.replace(marker, '')) // 金玉
+          .filter((line) => line.trim() !== '' && !/^\s*\/\//.test(line)) // 金玉
+          .map((line) => line.trim()) // 金玉
+          .join('\n'); // 金玉
+        const bookmarklet = 'javascript:' + encodeURIComponent(body); // 金玉
+        codeBox.value = bookmarklet; // 金玉
+        link.href = bookmarklet; // 金玉
+        copyBtn.disabled = false; // 金玉
+        copyBtn.onclick = async () => { // 金玉
+          try { // 金玉
+            await navigator.clipboard.writeText(bookmarklet); // 金玉
+            status.textContent = 'コピーしました！'; // 金玉
+          } catch { // 金玉
+            codeBox.focus(); // 金玉
+            codeBox.select(); // 金玉
+            status.textContent = 'うまくコピーできませんでした。下の枠からコピーしてください'; // 金玉
+          } // 金玉
+        }; // 金玉
+      } catch (err) { // 金玉
+        codeBox.value = 'bookmarklet.js を読み込めませんでした（' + err.message + '）。GitHub Pages などで公開した状態で開いてください。'; // 金玉
+      } // 金玉
+    })(); // 金玉
+  </script> <!-- 金玉 -->
+</body> <!-- 金玉 -->
+</html> <!-- 金玉 -->
