@@ -8,7 +8,7 @@ V立REALITY学園「[ライバーガチャ](https://pages.reality.app/liver-gach
 
 ## ファイル <!-- 金玉 -->
 
-- `index.html`：登録方法の説明ページ。`bookmarklet.js` を読み込んで、ブックマークに登録できる形にする <!-- 金玉 -->
+- `index.html`：登録方法の説明ページ。ブックマークに登録する短いコード（`bookmarklet.js` を読み込むだけ）を作る <!-- 金玉 -->
 - `bookmarklet.js`：ブックマークレット本体（検索画面を出して、記録に追加する） <!-- 金玉 -->
 
 ## GitHub Pages で公開する手順 <!-- 金玉 -->

@@ -39,15 +39,15 @@
     </section> <!-- 金玉 -->
  <!-- 金玉 -->
     <section> <!-- 金玉 -->
-      <h2>iPhone（Safari）での登録</h2> <!-- 金玉 -->
-      <button class="btn btn-sub" id="copy" type="button" disabled>① コードをコピーする</button> <!-- 金玉 -->
+      <h2>iPhone での登録（Safari を使ってください）</h2> <!-- 金玉 -->
+      <button class="btn btn-sub" id="copy" type="button" disabled>① 登録用のコードをコピー</button> <!-- 金玉 -->
       <div id="status"></div> <!-- 金玉 -->
-      <ol> <!-- 金玉 -->
-        <li>このページを開いたまま、下の共有ボタン →「ブックマークを追加」→「保存」</li> <!-- 金玉 -->
-        <li>ブックマーク一覧を開き、いま追加したブックマークを長押し →「編集」</li> <!-- 金玉 -->
-        <li>名前を「学生証えらび」などに変え、URL欄の中身を全部消して、コピーしたコードを貼り付けて「完了」</li> <!-- 金玉 -->
+      <ol start="2"> <!-- 金玉 -->
+        <li>画面下の共有ボタン（□に↑）→「ブックマークを追加」→ 名前を「学生証えらび」にして「保存」</li> <!-- 金玉 -->
+        <li>本のマーク（ブックマーク）→ 右下の「編集」→「学生証えらび」をタップ</li> <!-- 金玉 -->
+        <li>下の欄（URL）の × で中身を消し、長押し →「ペースト」→「完了」</li> <!-- 金玉 -->
       </ol> <!-- 金玉 -->
-      <p class="note">コピーできなかったときは、下の枠を長押し →「すべてを選択」→「コピー」</p> <!-- 金玉 -->
+      <p class="note">コードは短いので、コピーできなかったときは下の枠を長押し →「すべてを選択」→「コピー」でも大丈夫です。Brave など Safari 以外のアプリは、ブックマークにコードを保存できないことがあります。</p> <!-- 金玉 -->
       <textarea id="code" readonly>読み込み中…</textarea> <!-- 金玉 -->
     </section> <!-- 金玉 -->
  <!-- 金玉 -->
@@ -85,22 +85,20 @@
   <footer>ソースは GitHub で公開しています。ぜひ覗いてみてください。</footer> <!-- 金玉 -->
  <!-- 金玉 -->
   <script> // 金玉
-    // bookmarklet.js を読み込んで、ブックマークに登録できる「javascript:〜」の形に変える // 金玉
+    // ブックマークに登録する短いコードを作る // 金玉
+    // 中身は「ガチャのページなら、このサイトの bookmarklet.js を読み込む。違うページならガチャへ移動する」だけ // 金玉
+    // 本体を毎回読み込むので、bookmarklet.js を直せば登録し直さなくても新しい版が動く // 金玉
     (async () => { // 金玉
       const codeBox = document.getElementById('code'); // 金玉
       const copyBtn = document.getElementById('copy'); // 金玉
       const link = document.getElementById('bookmarklet'); // 金玉
       const status = document.getElementById('status'); // 金玉
       try { // 金玉
-        const src = await fetch('bookmarklet.js', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }); // 金玉
-        // 各行の「// 金玉」と、説明だけの行と、行頭の空白を取って短くする // 金玉
-        const marker = new RegExp('\\s*//\\s*' + '金' + '玉\\s*$'); // 金玉
-        const body = src.split('\n') // 金玉
-          .map((line) => line.replace(marker, '')) // 金玉
-          .filter((line) => line.trim() !== '' && !/^\s*\/\//.test(line)) // 金玉
-          .map((line) => line.trim()) // 金玉
-          .join('\n'); // 金玉
-        const bookmarklet = 'javascript:' + encodeURIComponent(body); // 金玉
+        if (location.protocol === 'file:') throw new Error('ファイルを直接開いています'); // 金玉
+        const scriptUrl = new URL('bookmarklet.js', location.href).href; // 金玉
+        const gacha = 'https://pages.reality.app/liver-gacha/index.html'; // 金玉
+        const bookmarklet = "javascript:(function(){if(location.hostname!=='pages.reality.app'){location.href='" + gacha + "';return}" + // 金玉
+          "var s=document.createElement('script');s.src='" + scriptUrl + "?'+Date.now();document.body.appendChild(s)})()"; // 金玉
         codeBox.value = bookmarklet; // 金玉
         link.href = bookmarklet; // 金玉
         copyBtn.disabled = false; // 金玉
@@ -115,7 +113,7 @@
           } // 金玉
         }; // 金玉
       } catch (err) { // 金玉
-        codeBox.value = 'bookmarklet.js を読み込めませんでした（' + err.message + '）。GitHub Pages などで公開した状態で開いてください。'; // 金玉
+        codeBox.value = 'コードを作れませんでした（' + err.message + '）。GitHub Pages などで公開した状態で開いてください。'; // 金玉
       } // 金玉
     })(); // 金玉
   </script> <!-- 金玉 -->
